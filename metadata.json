@@ -1,0 +1,6 @@
+{
+  "name": "DM Conversion OS",
+  "description": "The Complete System for Turning Conversations Into Paying Customers",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
