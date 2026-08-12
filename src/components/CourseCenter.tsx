@@ -357,34 +357,46 @@ export const CourseCenter: React.FC<CourseCenterProps> = ({
                 {/* Real-Life Case Study */}
                 {activeLesson.story && (
                   <div className="bg-gradient-to-br from-neutral-900 to-neutral-950 text-white p-5 rounded-2xl space-y-4 border border-neutral-800 shadow-sm">
-                    <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
-                      <Flame className="w-4 h-4" /> Case Study: {activeLesson.story.title}
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
+                        <Flame className="w-4 h-4" /> Case Study: {activeLesson.story.title}
+                      </div>
+                      <span className="text-[10px] bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full font-semibold">
+                        {activeLesson.story.character} • {activeLesson.story.niche}
+                      </span>
                     </div>
 
-                    <div className="bg-white/5 p-3.5 rounded-xl border border-white/10 text-xs text-neutral-300 leading-relaxed">
-                      <span className="font-bold text-amber-400 block mb-1">Context & Background:</span>
-                      {activeLesson.story.context}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                      <div className="bg-white/5 p-3.5 rounded-xl border border-white/10 space-y-1">
+                        <span className="font-bold text-amber-400 block">The Core Problem:</span>
+                        <p className="text-neutral-300 leading-relaxed">{activeLesson.story.problem}</p>
+                      </div>
+                      <div className="bg-white/5 p-3.5 rounded-xl border border-white/10 space-y-1">
+                        <span className="font-bold text-amber-400 block">The Escalating Tension:</span>
+                        <p className="text-neutral-300 leading-relaxed">{activeLesson.story.tension}</p>
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                       <div className="bg-rose-950/40 border border-rose-500/30 p-3.5 rounded-xl text-rose-200">
                         <span className="font-bold text-rose-400 flex items-center gap-1 mb-1">
-                          <AlertTriangle className="w-3.5 h-3.5" /> The Fatal Mistake:
+                          <AlertTriangle className="w-3.5 h-3.5" /> The Critical Mistake:
                         </span>
-                        {activeLesson.story.mistake}
+                        <p className="leading-relaxed">{activeLesson.story.mistake}</p>
                       </div>
 
                       <div className="bg-emerald-950/40 border border-emerald-500/30 p-3.5 rounded-xl text-emerald-200">
                         <span className="font-bold text-emerald-400 flex items-center gap-1 mb-1">
-                          <Zap className="w-3.5 h-3.5" /> The Breakthrough:
+                          <Zap className="w-3.5 h-3.5" /> The Key Realization:
                         </span>
-                        {activeLesson.story.breakthrough}
+                        <p className="leading-relaxed">{activeLesson.story.realization}</p>
                       </div>
                     </div>
 
-                    <div className="bg-amber-400/10 border border-amber-400/30 p-3 rounded-xl text-xs text-amber-200 font-medium">
-                      <span className="font-bold text-amber-400">Core Takeaway: </span>
-                      {activeLesson.story.keyLesson}
+                    <div className="bg-amber-400/10 border border-amber-400/30 p-3.5 rounded-xl text-xs space-y-1">
+                      <span className="font-bold text-amber-400 block">Strategic Solution & Result:</span>
+                      <p className="text-amber-100 leading-relaxed">{activeLesson.story.solution}</p>
+                      <p className="text-amber-300 font-bold mt-1">✓ Result: {activeLesson.story.result}</p>
                     </div>
                   </div>
                 )}
@@ -397,50 +409,26 @@ export const CourseCenter: React.FC<CourseCenterProps> = ({
                     </h3>
 
                     <div className="bg-amber-50/60 border border-amber-200/80 p-4 rounded-2xl text-xs text-neutral-800 leading-relaxed">
-                      <span className="font-extrabold text-amber-900 block mb-1 uppercase tracking-wider text-[10px]">Buyer Mindset Decoding</span>
-                      {activeLesson.salesPsychology.buyerMindset}
+                      <span className="font-extrabold text-amber-900 block mb-1 uppercase tracking-wider text-[10px]">Strategic Concept</span>
+                      <p className="font-bold text-sm text-neutral-900 mb-2">{activeLesson.salesPsychology.headline}</p>
                     </div>
 
-                    {/* Triggers */}
-                    <div className="space-y-2">
-                      <span className="text-xs font-bold text-neutral-700 block">Subconscious Psychological Triggers:</span>
-                      <div className="flex flex-wrap gap-2">
-                        {activeLesson.salesPsychology.psychologicalTriggers.map((trig, idx) => (
-                          <span key={idx} className="bg-neutral-900 text-amber-300 border border-neutral-800 text-[11px] font-bold px-3 py-1 rounded-full flex items-center gap-1.5 shadow-xs">
-                            <Zap className="w-3 h-3 text-amber-400" /> {trig}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Power Words vs Words to Avoid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                      <div className="bg-emerald-50/80 border border-emerald-200 p-4 rounded-2xl space-y-2">
-                        <span className="text-xs font-bold text-emerald-900 flex items-center gap-1">
-                          <ThumbsUp className="w-4 h-4 text-emerald-600" /> High-Converting Power Words
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {activeLesson.salesPsychology.powerWordsToUse.map((word, idx) => (
-                            <span key={idx} className="bg-white border border-emerald-300 text-emerald-800 text-[10px] font-bold px-2.5 py-1 rounded-lg">
-                              +{word}
-                            </span>
+                    {/* Psychology Points */}
+                    {activeLesson.salesPsychology.points && activeLesson.salesPsychology.points.length > 0 && (
+                      <div className="space-y-3">
+                        <span className="text-xs font-bold text-neutral-700 block">Psychological Breakdown Points:</span>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {activeLesson.salesPsychology.points.map((pt, idx) => (
+                            <div key={idx} className="bg-neutral-900 text-white p-3.5 rounded-2xl border border-neutral-800 space-y-1.5 shadow-xs">
+                              <span className="text-amber-400 font-bold text-xs flex items-center gap-1.5">
+                                <Zap className="w-3.5 h-3.5 shrink-0" /> {pt.concept}
+                              </span>
+                              <p className="text-neutral-300 text-xs leading-relaxed">{pt.explanation}</p>
+                            </div>
                           ))}
                         </div>
                       </div>
-
-                      <div className="bg-rose-50/80 border border-rose-200 p-4 rounded-2xl space-y-2">
-                        <span className="text-xs font-bold text-rose-900 flex items-center gap-1">
-                          <ThumbsDown className="w-4 h-4 text-rose-600" /> Words & Phrasings to Ban
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {activeLesson.salesPsychology.wordsToAvoid.map((word, idx) => (
-                            <span key={idx} className="bg-white border border-rose-300 text-rose-800 text-[10px] font-bold px-2.5 py-1 rounded-lg">
-                              ✕ {word}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -451,42 +439,66 @@ export const CourseCenter: React.FC<CourseCenterProps> = ({
               <div className="space-y-6">
                 
                 {/* Real DM Conversation Analysis */}
-                {activeLesson.realDmConversations && (
-                  <div className="space-y-3">
+                {activeLesson.realDmConversations && activeLesson.realDmConversations.length > 0 && (
+                  <div className="space-y-4">
                     <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-2">
-                      <MessageSquare className="w-4 h-4 text-amber-500" /> Live Chat Simulation: {activeLesson.realDmConversations.scenarioTitle}
+                      <MessageSquare className="w-4 h-4 text-amber-500" /> Real DM Conversation Breakdown
                     </h3>
 
-                    <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-4 space-y-3 max-h-[400px] overflow-y-auto">
-                      {activeLesson.realDmConversations.messages.map((msg, idx) => {
-                        const isSeller = msg.sender === 'seller';
-                        return (
-                          <div key={idx} className={`flex flex-col ${isSeller ? "items-end" : "items-start"}`}>
-                            <div className="flex items-center gap-1.5 mb-1 text-[10px] text-neutral-400">
-                              <span className="font-bold">{isSeller ? "You (Seller)" : "Prospect"}</span>
-                              {msg.time && <span>• {msg.time}</span>}
-                            </div>
-                            <div className={`p-3 rounded-2xl text-xs max-w-[85%] leading-relaxed ${
-                              isSeller 
-                                ? "bg-amber-400 text-neutral-950 font-medium rounded-br-xs" 
-                                : "bg-neutral-800 text-neutral-100 rounded-bl-xs border border-neutral-700"
-                            }`}>
-                              {msg.text}
-                            </div>
-                            {msg.annotation && (
-                              <div className={`text-[10px] italic mt-1.5 px-2.5 py-1 rounded-lg max-w-[85%] flex items-center gap-1 ${
-                                isSeller 
-                                  ? "bg-amber-400/10 text-amber-300 border border-amber-400/20" 
-                                  : "bg-neutral-800/80 text-neutral-400"
-                              }`}>
-                                <Lightbulb className="w-3 h-3 shrink-0 text-amber-400" />
-                                <span>{msg.annotation}</span>
+                    {activeLesson.realDmConversations.map((conv, cIdx) => (
+                      <div key={cIdx} className="space-y-3 bg-neutral-50 p-4 rounded-2xl border border-neutral-200">
+                        <h4 className="text-xs font-bold text-neutral-900 flex items-center gap-1.5">
+                          <span className="bg-amber-400 text-black px-2 py-0.5 rounded-full text-[10px]">Case {cIdx + 1}</span>
+                          {conv.title}
+                        </h4>
+
+                        <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-4 space-y-3 max-h-[380px] overflow-y-auto">
+                          {conv.messages.map((msg, idx) => {
+                            const isSeller = msg.sender === 'SELLER';
+                            const isNote = msg.sender === 'NOTE';
+
+                            if (isNote) {
+                              return (
+                                <div key={idx} className="my-2 bg-amber-400/10 border border-amber-400/30 p-2.5 rounded-xl text-center text-amber-200 text-xs">
+                                  <span className="font-bold">💡 Note: </span>{msg.message}
+                                </div>
+                              );
+                            }
+
+                            return (
+                              <div key={idx} className={`flex flex-col ${isSeller ? "items-end" : "items-start"}`}>
+                                <div className="flex items-center gap-1.5 mb-1 text-[10px] text-neutral-400">
+                                  <span className="font-bold">{isSeller ? "You (Seller)" : "Prospect"}</span>
+                                </div>
+                                <div className={`p-3 rounded-2xl text-xs max-w-[85%] leading-relaxed ${
+                                  isSeller 
+                                    ? "bg-amber-400 text-neutral-950 font-medium rounded-br-xs" 
+                                    : "bg-neutral-800 text-neutral-100 rounded-bl-xs border border-neutral-700"
+                                }`}>
+                                  {msg.message}
+                                </div>
+                                {msg.note && (
+                                  <div className={`text-[10px] italic mt-1.5 px-2.5 py-1 rounded-lg max-w-[85%] flex items-center gap-1 ${
+                                    isSeller 
+                                      ? "bg-amber-400/10 text-amber-300 border border-amber-400/20" 
+                                      : "bg-neutral-800/80 text-neutral-400"
+                                  }`}>
+                                    <Lightbulb className="w-3 h-3 shrink-0 text-amber-400" />
+                                    <span>{msg.note}</span>
+                                  </div>
+                                )}
                               </div>
-                            )}
+                            );
+                          })}
+                        </div>
+
+                        {conv.keyInsight && (
+                          <div className="bg-amber-100/70 border border-amber-200 p-3 rounded-xl text-xs text-amber-950">
+                            <b>Key Tactical Insight:</b> {conv.keyInsight}
                           </div>
-                        );
-                      })}
-                    </div>
+                        )}
+                      </div>
+                    ))}
                   </div>
                 )}
 
@@ -494,15 +506,21 @@ export const CourseCenter: React.FC<CourseCenterProps> = ({
                 {activeLesson.badVsBetterExamples && activeLesson.badVsBetterExamples.length > 0 && (
                   <div className="space-y-3 pt-2">
                     <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-amber-500" /> Bad vs. High-Converting Approach
+                      <ShieldCheck className="w-4 h-4 text-amber-500" /> Low vs. High-Converting Approaches
                     </h3>
 
                     <div className="space-y-4">
                       {activeLesson.badVsBetterExamples.map((ex, idx) => (
                         <div key={idx} className="bg-neutral-50 border rounded-2xl p-4 space-y-3">
                           <span className="text-xs font-bold text-neutral-800 bg-white border px-2.5 py-1 rounded-full inline-block">
-                            Scenario: {ex.label}
+                            Scenario: {ex.title}
                           </span>
+
+                          {ex.customerPrompt && (
+                            <div className="bg-white p-2.5 rounded-xl border text-xs text-neutral-700">
+                              <b>Prospect says:</b> "{ex.customerPrompt}"
+                            </div>
+                          )}
 
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                             <div className="bg-rose-50 border border-rose-200 p-3 rounded-xl space-y-1.5">
@@ -510,10 +528,10 @@ export const CourseCenter: React.FC<CourseCenterProps> = ({
                                 ✕ Low-Converting Response:
                               </div>
                               <p className="font-mono text-[11px] text-rose-950 bg-white/70 p-2 rounded-lg border border-rose-200">
-                                "{ex.badMessage}"
+                                "{ex.badReply}"
                               </p>
                               <p className="text-[10px] text-rose-700 italic">
-                                <b>Why it fails:</b> {ex.whyBad}
+                                <b>Why it fails:</b> {ex.badExplanation}
                               </p>
                             </div>
 
@@ -522,12 +540,46 @@ export const CourseCenter: React.FC<CourseCenterProps> = ({
                                 ✓ Golden Closing Response:
                               </div>
                               <p className="font-mono text-[11px] text-emerald-950 bg-white/70 p-2 rounded-lg border border-emerald-200">
-                                "{ex.betterMessage}"
+                                "{ex.betterReply}"
                               </p>
                               <p className="text-[10px] text-emerald-700 italic">
-                                <b>Why it converts:</b> {ex.whyBetter}
+                                <b>Why it converts:</b> {ex.betterExplanation}
                               </p>
                             </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Before vs After */}
+                {activeLesson.beforeVsAfter && activeLesson.beforeVsAfter.length > 0 && (
+                  <div className="space-y-3 pt-2">
+                    <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-amber-500" /> Before vs. After Transformation
+                    </h3>
+
+                    <div className="space-y-4">
+                      {activeLesson.beforeVsAfter.map((ba, idx) => (
+                        <div key={idx} className="bg-white border border-neutral-200 rounded-2xl p-4 space-y-3">
+                          <span className="text-xs font-bold text-neutral-900 bg-neutral-100 px-2.5 py-1 rounded-full inline-block">
+                            Scenario: {ba.scenario}
+                          </span>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div className="bg-neutral-100 p-3 rounded-xl space-y-1 border">
+                              <span className="font-bold text-neutral-600 text-[11px] block">Before (Old Script):</span>
+                              <p className="font-mono text-[11px] text-neutral-800">"{ba.before}"</p>
+                            </div>
+                            <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl space-y-1">
+                              <span className="font-bold text-amber-900 text-[11px] block">After (High-Converting Script):</span>
+                              <p className="font-mono text-[11px] text-amber-950">"{ba.after}"</p>
+                            </div>
+                          </div>
+
+                          <div className="text-[11px] bg-neutral-50 p-2.5 rounded-xl border text-neutral-700">
+                            <b>Strategic Difference:</b> {ba.strategicDifference}
                           </div>
                         </div>
                       ))}
@@ -539,7 +591,7 @@ export const CourseCenter: React.FC<CourseCenterProps> = ({
                 {activeLesson.scripts && activeLesson.scripts.length > 0 && (
                   <div className="space-y-3 pt-2">
                     <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-amber-500" /> Ready-to-Use Battle Scripts
+                      <FileText className="w-4 h-4 text-amber-500" /> Plug-and-Play Word-for-Word Scripts
                     </h3>
 
                     <div className="space-y-4">
@@ -548,7 +600,7 @@ export const CourseCenter: React.FC<CourseCenterProps> = ({
                           <div className="flex justify-between items-center">
                             <div>
                               <span className="text-[10px] bg-amber-100 text-amber-900 font-extrabold uppercase px-2 py-0.5 rounded-full">
-                                {sc.category}
+                                {sc.situation}
                               </span>
                               <h4 className="text-xs font-bold text-neutral-900 mt-1">{sc.title}</h4>
                             </div>
@@ -574,13 +626,15 @@ export const CourseCenter: React.FC<CourseCenterProps> = ({
 
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px] text-neutral-600">
                             <div className="bg-neutral-50 p-2.5 rounded-xl border">
-                              <b className="text-neutral-900 block mb-0.5">Psychology Breakdown:</b>
-                              {sc.breakdown}
+                              <b className="text-neutral-900 block mb-0.5">When to Use:</b>
+                              {sc.whenToUse}
                             </div>
-                            <div className="bg-amber-50/60 p-2.5 rounded-xl border border-amber-200/80">
-                              <b className="text-amber-900 block mb-0.5">Pro Tip:</b>
-                              {sc.proTip}
-                            </div>
+                            {sc.customizationNotes && (
+                              <div className="bg-amber-50/60 p-2.5 rounded-xl border border-amber-200/80">
+                                <b className="text-amber-900 block mb-0.5">Customization Notes:</b>
+                                {sc.customizationNotes}
+                              </div>
+                            )}
                           </div>
                         </div>
                       ))}
@@ -608,46 +662,59 @@ export const CourseCenter: React.FC<CourseCenterProps> = ({
                       <div className="bg-white/5 p-3 rounded-xl border border-white/10 flex items-center gap-3">
                         <User className="w-5 h-5 text-amber-400 shrink-0" />
                         <div>
-                          <span className="font-bold text-amber-300">Prospect Persona: </span>
-                          <span>{activeLesson.practiceScenario.prospectPersona}</span>
+                          <span className="font-bold text-amber-300">Context & Scenario: </span>
+                          <span>{activeLesson.practiceScenario.customerContext}</span>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                        <div className="bg-white/5 p-2.5 rounded-xl border border-white/10">
-                          <b className="text-amber-400 block mb-0.5">Situation:</b>
-                          {activeLesson.practiceScenario.situation}
+                      {activeLesson.practiceScenario.keyKeywordsToInclude && activeLesson.practiceScenario.keyKeywordsToInclude.length > 0 && (
+                        <div className="bg-white/5 p-2.5 rounded-xl border border-white/10 text-[11px]">
+                          <b className="text-amber-400 block mb-1">Keywords to Include in Your Response:</b>
+                          <div className="flex flex-wrap gap-1.5">
+                            {activeLesson.practiceScenario.keyKeywordsToInclude.map((kw, idx) => (
+                              <span key={idx} className="bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded text-[10px]">
+                                {kw}
+                              </span>
+                            ))}
+                          </div>
                         </div>
-                        <div className="bg-white/5 p-2.5 rounded-xl border border-white/10">
-                          <b className="text-amber-400 block mb-0.5">Your Goal:</b>
-                          {activeLesson.practiceScenario.goal}
-                        </div>
-                      </div>
+                      )}
                     </div>
 
                     <div className="bg-black/60 p-3.5 rounded-xl border border-white/10 space-y-1">
-                      <span className="text-[10px] text-neutral-400 uppercase font-bold">Prospect's Starter DM:</span>
-                      <p className="font-mono text-xs text-amber-300">"{activeLesson.practiceScenario.sampleStarterMsg}"</p>
+                      <span className="text-[10px] text-neutral-400 uppercase font-bold">Prospect's Opening Message:</span>
+                      <p className="font-mono text-xs text-amber-300">"{activeLesson.practiceScenario.customerMessage}"</p>
                     </div>
 
                     {/* Reveal Solution / Approach */}
                     <div className="pt-2">
                       <button
                         onClick={() => setShowPracticeAnswer(!showPracticeAnswer)}
-                        className="w-full bg-amber-400 hover:bg-amber-300 text-black py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all uppercase tracking-wider"
+                        className="w-full bg-amber-400 hover:bg-amber-300 text-black py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all uppercase tracking-wider cursor-pointer"
                       >
                         <HelpCircle className="w-4 h-4" />
-                        {showPracticeAnswer ? "Hide Expert Solution Strategy" : "Reveal Ideal Closing Approach"}
+                        {showPracticeAnswer ? "Hide Response Comparison" : "Reveal Ideal Closing Responses"}
                       </button>
 
-                      {showPracticeAnswer && (
-                        <div className="mt-3 bg-emerald-950/60 border border-emerald-500/30 p-4 rounded-xl text-emerald-100 text-xs leading-relaxed space-y-2">
-                          <span className="font-bold text-emerald-400 flex items-center gap-1.5">
-                            <CheckCircle className="w-4 h-4" /> Recommended Expert Response:
-                          </span>
-                          <p className="bg-black/40 p-3 rounded-lg font-mono border border-emerald-500/20 text-emerald-200">
-                            {activeLesson.practiceScenario.correctApproach}
-                          </p>
+                      {showPracticeAnswer && activeLesson.practiceScenario.suggestedAnswers && (
+                        <div className="mt-3 space-y-3">
+                          <div className="bg-rose-950/40 border border-rose-500/30 p-3.5 rounded-xl text-rose-200 text-xs space-y-1">
+                            <span className="font-bold text-rose-400 flex items-center gap-1.5">
+                              ✕ Amateur / Weak Response:
+                            </span>
+                            <p className="bg-black/40 p-2.5 rounded-lg font-mono text-rose-100 border border-rose-500/20">
+                              "{activeLesson.practiceScenario.suggestedAnswers.weak}"
+                            </p>
+                          </div>
+
+                          <div className="bg-emerald-950/60 border border-emerald-500/30 p-3.5 rounded-xl text-emerald-100 text-xs space-y-1">
+                            <span className="font-bold text-emerald-400 flex items-center gap-1.5">
+                              <CheckCircle className="w-4 h-4" /> Recommended High-Converting Response:
+                            </span>
+                            <p className="bg-black/40 p-2.5 rounded-lg font-mono text-emerald-200 border border-emerald-500/20">
+                              "{activeLesson.practiceScenario.suggestedAnswers.strong}"
+                            </p>
+                          </div>
                         </div>
                       )}
                     </div>
@@ -663,54 +730,62 @@ export const CourseCenter: React.FC<CourseCenterProps> = ({
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Golden Rules */}
-                      <div className="bg-amber-50/80 border border-amber-200 p-4 rounded-2xl space-y-2">
-                        <span className="text-xs font-extrabold text-amber-900 uppercase tracking-wider block">
-                          Golden Rules
-                        </span>
-                        <ul className="space-y-1.5 text-xs text-neutral-800">
-                          {activeLesson.cheatSheet.goldenRules.map((rule, idx) => (
-                            <li key={idx} className="flex items-start gap-1.5">
-                              <Check className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
-                              <span>{rule}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      {activeLesson.cheatSheet.threeToRemember && activeLesson.cheatSheet.threeToRemember.length > 0 && (
+                        <div className="bg-amber-50/80 border border-amber-200 p-4 rounded-2xl space-y-2">
+                          <span className="text-xs font-extrabold text-amber-900 uppercase tracking-wider block">
+                            3 Core Rules to Remember
+                          </span>
+                          <ul className="space-y-1.5 text-xs text-neutral-800">
+                            {activeLesson.cheatSheet.threeToRemember.map((rule, idx) => (
+                              <li key={idx} className="flex items-start gap-1.5">
+                                <Check className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                                <span>{rule}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
 
                       {/* Red Flags */}
-                      <div className="bg-rose-50/80 border border-rose-200 p-4 rounded-2xl space-y-2">
-                        <span className="text-xs font-extrabold text-rose-900 uppercase tracking-wider block">
-                          Red Flags to Avoid
-                        </span>
-                        <ul className="space-y-1.5 text-xs text-neutral-800">
-                          {activeLesson.cheatSheet.redFlagsToAvoid.map((flag, idx) => (
-                            <li key={idx} className="flex items-start gap-1.5">
-                              <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5" />
-                              <span>{flag}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      {activeLesson.cheatSheet.threeMistakesToAvoid && activeLesson.cheatSheet.threeMistakesToAvoid.length > 0 && (
+                        <div className="bg-rose-50/80 border border-rose-200 p-4 rounded-2xl space-y-2">
+                          <span className="text-xs font-extrabold text-rose-900 uppercase tracking-wider block">
+                            3 Fatal Mistakes to Avoid
+                          </span>
+                          <ul className="space-y-1.5 text-xs text-neutral-800">
+                            {activeLesson.cheatSheet.threeMistakesToAvoid.map((flag, idx) => (
+                              <li key={idx} className="flex items-start gap-1.5">
+                                <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5" />
+                                <span>{flag}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     </div>
 
-                    {/* Quick Ref Lines */}
-                    <div className="bg-neutral-50 border p-4 rounded-2xl space-y-2">
-                      <span className="text-xs font-bold text-neutral-900 block">Quick Reference One-Liners:</span>
-                      <div className="space-y-1.5">
-                        {activeLesson.cheatSheet.quickRefLines.map((line, idx) => (
-                          <div key={idx} className="bg-white border text-xs p-2.5 rounded-xl font-mono text-neutral-800 flex justify-between items-center">
-                            <span>"{line}"</span>
-                            <button 
-                              onClick={() => handleCopyScript(line, 999 + idx)}
-                              className="text-neutral-400 hover:text-neutral-900 p-1"
-                              title="Copy line"
-                            >
-                              <Copy className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        ))}
+                    {/* Quick Ref Scripts */}
+                    {activeLesson.cheatSheet.threeScriptsToSave && activeLesson.cheatSheet.threeScriptsToSave.length > 0 && (
+                      <div className="bg-neutral-50 border p-4 rounded-2xl space-y-2">
+                        <span className="text-xs font-bold text-neutral-900 block">3 Power Scripts to Save:</span>
+                        <div className="space-y-2">
+                          {activeLesson.cheatSheet.threeScriptsToSave.map((item, idx) => (
+                            <div key={idx} className="bg-white border text-xs p-3 rounded-xl text-neutral-800 space-y-1">
+                              <div className="flex justify-between items-center font-bold text-amber-900 text-[11px]">
+                                <span>{item.title}</span>
+                                <button 
+                                  onClick={() => handleCopyScript(item.script, 999 + idx)}
+                                  className="text-neutral-500 hover:text-neutral-900 flex items-center gap-1 text-[10px] bg-neutral-100 px-2 py-0.5 rounded border"
+                                >
+                                  <Copy className="w-3 h-3" /> Copy
+                                </button>
+                              </div>
+                              <p className="font-mono text-[11px] text-neutral-700 bg-neutral-50 p-2 rounded-lg border">{item.script}</p>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 )}
 
@@ -719,23 +794,21 @@ export const CourseCenter: React.FC<CourseCenterProps> = ({
                   <div className="bg-gradient-to-r from-amber-400 to-amber-300 text-black p-5 rounded-2xl space-y-3 shadow-sm border border-amber-400">
                     <div className="flex justify-between items-center">
                       <span className="text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
-                        <Zap className="w-4 h-4 fill-black" /> Action Challenge (+100 XP)
+                        <Zap className="w-4 h-4 fill-black" /> Action Challenge: {activeLesson.actionChallenge.title}
                       </span>
-                      {challengeCompleted && (
-                        <span className="bg-black text-amber-400 text-[10px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                          <Check className="w-3 h-3" /> Challenge Claimed
-                        </span>
-                      )}
+                      <span className="text-[10px] bg-black/10 text-neutral-900 font-bold px-2 py-0.5 rounded-full">
+                        Est: {activeLesson.actionChallenge.estimatedTime}
+                      </span>
                     </div>
 
                     <p className="text-xs font-bold leading-relaxed text-neutral-900">
-                      {activeLesson.actionChallenge}
+                      {activeLesson.actionChallenge.task}
                     </p>
 
                     {!challengeCompleted ? (
                       <button
                         onClick={handleCompleteChallenge}
-                        className="bg-black hover:bg-neutral-900 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all uppercase tracking-wider shadow-sm"
+                        className="bg-black hover:bg-neutral-900 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all uppercase tracking-wider shadow-sm cursor-pointer"
                       >
                         Mark Challenge Complete (+100 XP)
                       </button>
